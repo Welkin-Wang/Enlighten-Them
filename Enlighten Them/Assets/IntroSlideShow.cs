@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +24,8 @@ public class IntroSlideshow : MonoBehaviour
     [SerializeField] private Button exitButton;
     [SerializeField] private Slide[] slides;
     [SerializeField] private string nextScene = "Demo";
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private Slider loadingSlider;
 
     [SerializeField, Min(0.01f)] private float fadeSeconds = 0.5f;
     [SerializeField, Min(1f)] private float endZoom = 1.06f;
@@ -124,6 +128,26 @@ public class IntroSlideshow : MonoBehaviour
             exitButton.gameObject.SetActive(menuVisible);
     }
 
+    private IEnumerator LoadGame()
+    {
+        loadingSlider.SetValueWithoutNotify(0f);
+        loadingPanel.SetActive(true);
+        yield return null; // 先让加载界面显示一帧
+
+        AsyncOperation load = SceneManager.LoadSceneAsync(nextScene);
+        load.allowSceneActivation = false;
+
+        while (load.progress < 0.9f)
+        {
+            loadingSlider.SetValueWithoutNotify(load.progress / 0.9f);
+            yield return null;
+        }
+
+        loadingSlider.SetValueWithoutNotify(1f);
+        yield return null; // 让满格显示一帧
+        load.allowSceneActivation = true;
+    }
+
     public void StartGame()
     {
         if (!showingMenu || leaving)
@@ -140,7 +164,7 @@ public class IntroSlideshow : MonoBehaviour
             startButton.interactable = false;
         if (exitButton != null)
             exitButton.interactable = false;
-        SceneManager.LoadSceneAsync(nextScene);
+        StartCoroutine(LoadGame());
     }
 
     public void ExitGame()
