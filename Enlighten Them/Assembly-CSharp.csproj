@@ -87,6 +87,7 @@
     <Compile Include="Assets\Scripts\camera\CameraOcclusionFader.cs" />
     <Compile Include="Assets\Scripts\Machines\ElectricalSwitchFeedback.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerInteractor.cs" />
+    <Compile Include="Assets\SettingMenu.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerMovement.cs" />
     <Compile Include="Assets\Scripts\Enemy\EnemyMotor.cs" />
     <Compile Include="Assets\Scripts\EnemyChaseAvoidance.cs" />
